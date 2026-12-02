@@ -4,6 +4,50 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>R2blaze</title>
+    <!-- TikTok Pixel -->
+    <script>
+      (function (window, document, name) {
+        window.TiktokAnalyticsObject = name;
+        var ttq = (window[name] = window[name] || []);
+        ttq.methods = [
+          "page", "track", "identify", "instances", "debug", "on", "off",
+          "once", "ready", "alias", "group", "enableCookie", "disableCookie",
+          "holdConsent", "revokeConsent", "grantConsent"
+        ];
+        ttq.setAndDefer = function (queue, method) {
+          queue[method] = function () {
+            queue.push([method].concat(Array.prototype.slice.call(arguments)));
+          };
+        };
+        ttq.methods.forEach(function (method) {
+          ttq.setAndDefer(ttq, method);
+        });
+        ttq.instance = function (id) {
+          var queue = ttq._i[id] || [];
+          ttq.methods.forEach(function (method) {
+            ttq.setAndDefer(queue, method);
+          });
+          return queue;
+        };
+        ttq.load = function (id, options) {
+          var url = "https://analytics.tiktok.com/i18n/pixel/events.js";
+          ttq._i = ttq._i || {};
+          ttq._i[id] = [];
+          ttq._i[id]._u = url;
+          ttq._t = ttq._t || {};
+          ttq._t[id] = Date.now();
+          ttq._o = ttq._o || {};
+          ttq._o[id] = options || {};
+
+          var script = document.createElement("script");
+          script.async = true;
+          script.src = url + "?sdkid=" + id + "&lib=" + name;
+          document.head.appendChild(script);
+        };
+        ttq.load("DBU7QFRC77U7CBT66ING");
+        ttq.page();
+      })(window, document, "ttq");
+    </script>
   </head>
   <body>
     <div id="root"></div>
